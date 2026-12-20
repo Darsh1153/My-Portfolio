@@ -1,0 +1,30 @@
+---
+title: "Real-time apps with WebSockets"
+slug: "realtime-apps-websockets"
+description: "Building real-time collaboration and live updates using WebSockets and Socket.io in Node.js and React. Patterns for chat, live editing, and dashboards."
+date: "2024-10-01"
+tags: ["WebSockets", "Socket.io", "Real-time", "Node.js", "React"]
+keywords: ["WebSockets", "real-time apps", "Socket.io", "collaboration"]
+---
+
+Real-time features—live dashboards, collaborative editing, chat—depend on low-latency, bidirectional communication. **WebSockets** (and libraries like **Socket.io** on top) are the standard way to do this in **Node.js** and **React**. Here’s a concise overview of how we use them.
+
+## Why WebSockets?
+
+HTTP is request–response: the client asks, the server answers. For live updates, you’d have to poll or long-poll, which is inefficient and still not truly real-time. WebSockets keep a single, long-lived connection open so the server can push updates the moment something changes.
+
+## Patterns we use
+
+1. **Rooms and namespaces** – In Socket.io, we put each “context” (e.g. a document, a meeting, a support ticket) in a room. Clients join the room for that context and only receive events for it. This keeps traffic and logic scoped.
+
+2. **Event-based API** – We define clear event names (e.g. `cursor-move`, `content-update`, `user-joined`) and send small payloads. The client and server both listen and emit these events so the app stays in sync.
+
+3. **Reconnection and state** – When a client reconnects, we rejoin the right rooms and, if needed, resend the current state (e.g. document content, presence). This avoids “blank screen” or stale state after a drop.
+
+4. **Scaling** – For multiple Node instances, we use the Socket.io **Redis adapter** so events are broadcast across instances. Every server doesn’t need a direct connection to every client; Redis relays the messages.
+
+## Example: live code editor
+
+In a **real-time code editor** (e.g. CodeSync-style), we use one room per document. On each edit, we broadcast a delta or full snippet to the room. Other clients apply the update and optionally show cursors or selections. The same idea applies to **Next.js** or **React** apps that need live collaboration or live data.
+
+If you’re building **real-time** features as a **Full Stack** or **React** developer, WebSockets and Socket.io with rooms and a Redis adapter are a solid, production-tested stack.

@@ -1,0 +1,39 @@
+---
+title: "How I built an offline-first React app"
+slug: "offline-first-react-app"
+description: "Building a DCR (Daily Call Report) app with Redux Offline and IndexedDB for field teams in low-connectivity areas. Real-world impact: 60% faster planning, 30% better visit adherence."
+date: "2024-08-01"
+tags: ["React", "Redux", "Offline-first", "IndexedDB"]
+keywords: ["offline-first React", "Redux Offline", "PWA", "field apps"]
+---
+
+Field teams often work in areas with poor or no connectivity. Requiring a constant connection for a Daily Call Report (DCR) app leads to lost data, frustration, and incomplete reporting. Here’s how we built an **offline-first React app** that keeps work uninterrupted.
+
+## The problem
+
+Our users needed to:
+
+- Plan and view their daily calls
+- Access and use content (PDFs, images) in the field
+- Log doctor interactions and submit DCRs
+- Have everything sync when back online
+
+All of this had to work reliably when the device was offline or on a weak connection.
+
+## The approach
+
+We chose **Redux Offline** and **IndexedDB** as the backbone:
+
+1. **Redux Offline** – Queues actions when offline and replays them when the network is back. State stays consistent and the UI doesn’t need to know if we’re online or not.
+
+2. **IndexedDB** – We store plans, content metadata, and cached assets locally. The app reads from local storage first, then syncs in the background when possible.
+
+3. **Service Worker** – We used a service worker to cache critical assets and API responses so the shell and key data load even with no network.
+
+## Outcome
+
+- Call planning time dropped by **~60%** with calendar-based scheduling and smart search.
+- Daily visit adherence improved by **~30%** because reps could rely on the app in the field.
+- Content compliance went up by **~40%** and no-material visits went down by **~50%** thanks to bulk downloads and offline content.
+
+If you’re building a **Full Stack** or **React** app for field or mobile users, offline-first with Redux Offline and IndexedDB is a solid path to better reliability and impact.

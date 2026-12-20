@@ -1,0 +1,28 @@
+---
+title: "Scaling a Node.js app with Redis"
+slug: "scaling-node-redis"
+description: "How we used Redis for caching, rate limiting, and session storage to scale a Node.js backend and improve response times. Practical patterns for Full Stack and Node.js developers."
+date: "2024-09-15"
+tags: ["Node.js", "Redis", "Caching", "Backend"]
+keywords: ["Node.js scaling", "Redis cache", "backend performance"]
+---
+
+When your **Node.js** API starts to hit limits under load, adding a cache layer is one of the fastest ways to scale. **Redis** is a natural fit: it’s in-memory, supports many data structures, and is straightforward to use from Node. Here’s how we used it to scale our backend.
+
+## Where Redis helped
+
+1. **Response caching** – We cache expensive reads (e.g. aggregated analytics, heavy DB queries) in Redis with TTLs. Repeated requests are served from memory, which cut p99 latency and DB load.
+
+2. **Session and auth** – Storing sessions in Redis instead of in-process memory lets us run multiple Node instances behind a load balancer without sticky sessions. JWTs can be invalidated via a Redis blocklist.
+
+3. **Rate limiting** – We use Redis counters with sliding windows to rate-limit by IP and by user. This protects the API and keeps usage fair.
+
+4. **Queues and background jobs** – For non-critical work (emails, notifications, sync tasks), we push jobs to Redis lists or use a library like Bull. Node workers process the queue asynchronously so the main request path stays fast.
+
+## Implementation notes
+
+- Use connection pooling and keep a single Redis client (or a small pool) per process.
+- Set sensible TTLs on cached keys to avoid stale data and unbounded memory use.
+- Prefer **read-through** or **write-through** patterns so the app code stays simple and cache logic is centralized.
+
+If you’re a **Node.js Backend** or **Full Stack** engineer looking to scale, Redis for cache, sessions, and rate limiting is a proven approach that’s easy to adopt step by step.
